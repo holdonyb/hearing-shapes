@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#071621">
 <link rel="icon" href="icon.svg">
 <link href="lib/katex.min.css" rel="stylesheet">
-<link href="style.css?v=2" rel="stylesheet">
+<link href="style.css?v=3" rel="stylesheet">
 </head>
 <body>
 <header><div class="page bar">
@@ -24,7 +24,7 @@
 <button id="playfilm" aria-label="播放 / Play"><span></span></button>
 <p id="error" hidden></p>
 </div><aside><div class="guide"><b data-zh="章节" data-en="Chapters"></b><span id="chapterN"></span></div><div id="index"></div></aside></div>
-<div class="under"><span id="current"></span><button id="derive" data-zh="查看这段推导 ↓" data-en="See the derivation ↓"></button><button id="copy" data-zh="复制此刻链接" data-en="Copy timestamp"></button></div>
+<div class="under"><span id="current"></span><button id="derive" data-zh="查看这段推导 ↓" data-en="See the derivation ↓"></button><select id="quality" hidden aria-label="画质 / Quality"><option value="-1" data-zh="自动" data-en="Auto"></option><option value="1">1080p</option><option value="0">720p</option></select><button id="copy" data-zh="复制此刻链接" data-en="Copy timestamp"></button></div>
 <div id="termrow"><span id="termName"></span><div id="termDescription"></div></div>
 </section>
 <section id="pressure" class="ruled">
@@ -48,6 +48,7 @@
 <h2 data-zh="让麦克风绕圆盘走一圈" data-en="Move the microphone around a disk"></h2>
 <p class="intro" data-zh="让 250 赫兹的声音从左边传来。中间放一块声软圆盘，也就是表面声压始终为零的理想物体。从麦克风的记录里减去拿走圆盘时的录音，得到金线表示的散射波。点击「听声音」，再从右边切到上方，看看金线变矮时，声音有什么变化。" data-en="A 250 Hz wave arrives from the left. The disk is sound-soft, meaning the sound pressure on its surface stays at zero. Subtract the recording taken without the disk. The gold curve shows the scattered sound that remains. Press Listen, then switch from Right to Top. What changes when the gold wave gets shorter?"></p>
 <p class="axisHelp"><span data-zh="图上横着读时间，竖着读声压。把来波的振幅记作 1。白线用来对时。影片先用振幅 1 的白线作比较，叠加试听时把它调到 0.35，让两条波的抵消更容易听见。这里用 0.35。" data-en="Time runs across the graph and sound pressure runs up it. The incoming amplitude is our unit. The film starts with a unit white reference and then reduces it to 0.35 to make cancellation audible. This experiment uses 0.35 throughout."></span> <a class="follow" href="#pressure" data-zh="先看声压怎么读 ↑" data-en="Read a pressure graph ↑"></a></p>
+<a id="listenClip" href="media/compare.mp4" class="follow" data-zh="▶  先听 36 秒对照，只有示范音和波形" data-en="▶  Hear the 36-second comparison with waveforms, without narration"></a>
 <div class="labpane">
 <div id="labLeft"><canvas id="ring" width="880" height="680" tabindex="0" aria-label="观察角度 / Observation angle" role="slider" aria-valuemin="0" aria-valuemax="360"></canvas>
 <div class="drag"><input type="range" min="0" max="360" step="1" value="0" id="theta" aria-label="角度 / Angle"><output id="degrees">0°</output></div>
@@ -77,5 +78,5 @@
 <a href="https://dlmf.nist.gov/10" rel="noreferrer">NIST DLMF · Bessel Functions ↗</a>
 </section></main>
 <footer><div class="page"><span>听声辨形  /  HEARING SHAPES</span><span data-zh="中英文配音由 Vertex AI 合成" data-en="Narration synthesized with Vertex AI"></span></div></footer>
-<script src="lib/hls.js"></script><script src="lib/katex.min.js"></script><script src="lesson.js"></script><script src="terms.js"></script><script src="site.js?v=2"></script>
+<script src="lib/hls.js"></script><script src="lib/katex.min.js"></script><script src="lesson.js"></script><script src="terms.js"></script><script src="site.js?v=3"></script>
 </body></html>
