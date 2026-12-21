@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听声辨形 · Hearing Shapes</title>
+<meta name="description" content="一束波能分辨两种形状吗？用双语动画、可听的圆盘实验和完整推导，探索一次声学逆散射测量的极限。">
+<meta name="theme-color" content="#071621">
+<link rel="icon" href="icon.svg">
+<link href="lib/katex.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header><div class="page bar">
+<a class="brand" href="#watch"><img src="icon.svg" width="43" height="43" alt=""><span data-zh="听声辨形" data-en="Hearing Shapes"></span></a>
+<nav><a href="#watch" data-zh="看影片" data-en="Film"></a><a href="#lab" data-zh="听音实验" data-en="Experiment"></a><a href="#proof" data-zh="完整推导" data-en="Proof"></a></nav>
+<div class="switch" aria-label="Language"><button id="zh" aria-pressed="true">中文</button><button id="en">EN</button></div></div></header>
+<main class="page">
+<section id="watch">
+<div class="title"><h1 data-zh="只听一次，能画出物体的形状吗？" data-en="Can you hear the shape?"></h1>
+<div class="switch" id="edition"><button id="long" data-zh="完整讲解  ·  36 分钟" data-en="Full film  ·  36 min"></button><button id="short" data-zh="短片  ·  2 分钟" data-en="Short  ·  2 min"></button></div></div>
+<div id="cinema"><div class="stage">
+<video id="film" playsinline preload="metadata" aria-label="听声辨形 / Hearing Shapes"></video>
+<button id="playfilm" aria-label="播放 / Play"><span></span></button>
+<p id="error" hidden></p>
+</div><aside><div class="guide"><b data-zh="章节" data-en="Chapters"></b><span id="chapterN"></span></div><div id="index"></div></aside></div>
+<div class="under"><span id="current"></span><button id="derive" data-zh="查看这段推导 ↓" data-en="See the derivation ↓"></button><button id="copy" data-zh="复制此刻链接" data-en="Copy timestamp"></button></div>
+<div id="termrow"><span id="termName"></span><div id="termDescription"></div></div>
+</section>
+<section id="lab" class="ruled">
+<div class="kicker"><i></i><span data-zh="动手实验" data-en="SOUND LAB"></span></div>
+<h2 data-zh="让麦克风绕圆盘走一圈" data-en="Move the microphone around a disk"></h2>
+<p class="intro" data-zh="声音从左边来，音高固定在 250 赫兹。圆盘表面的声压始终为零。把原来的声音扣掉，留下圆盘散射回来的声音。拖动金色麦克风，听听同一个音在不同方向上有什么变化。" data-en="A 250 Hz plane wave arrives from the left. The disk’s surface has zero acoustic pressure. Subtract the incoming wave to isolate the scattered sound. Drag the gold microphone and listen from different directions."></p>
+<div class="labpane">
+<div id="labLeft"><canvas id="ring" width="880" height="680" tabindex="0" aria-label="观察角度 / Observation angle" role="slider" aria-valuemin="0" aria-valuemax="360"></canvas>
+<div class="drag"><input type="range" min="0" max="360" step="1" value="0" id="theta" aria-label="角度 / Angle"><output id="degrees">0°</output></div>
+<div class="presets"><button data-angle="0" data-zh="右边 0°" data-en="Right 0°"></button><button data-angle="90" data-zh="上方 90°" data-en="Top 90°"></button><button data-angle="180" data-zh="左边 180°" data-en="Left 180°"></button></div>
+</div>
+<div class="measure"><div class="metrics">
+<div><span data-zh="散射振幅" data-en="Amplitude"></span><b id="amplitude"></b></div><div><span data-zh="相位差" data-en="Phase shift"></span><b id="phase"></b></div><div><span data-zh="叠加振幅" data-en="Sum amplitude"></span><b id="result"></b></div>
+</div><canvas id="plot" width="1230" height="432" aria-label="声压随时间的曲线 / Pressure against time"></canvas>
+<div class="legend"><span data-zh="参考音" data-en="Reference"></span><span data-zh="散射波" data-en="Scattered"></span><span data-zh="两者相加" data-en="Sum"></span></div>
+<div class="audiobar"><button id="listen"></button><button id="sweep"></button><label><input type="checkbox" id="mix"><span data-zh="加入参考音" data-en="Add reference"></span></label><input aria-label="音量 / Volume" type="range" min="0" max="0.23" value="0.095" step="0.005" id="vol"></div>
+</div>
+</div><div id="walkthrough"><b id="stationRead"></b><span id="stationText"></span></div>
+<p class="try" data-zh="试试先听右边，再听左边。勾选「加入参考音」后重复一次。左边的波峰几乎正对参考音的波谷，两者相加，声音明显变弱。" data-en="Listen on the right and then the left. Repeat with the reference tone enabled. On the left the crests nearly meet the reference troughs, so their sum sounds much quieter."></p>
+<details id="labmath"><summary data-zh="这些声音和读数是怎么算出来的？" data-en="How were these sounds and numbers calculated?"></summary><div id="labformula" class="copy"></div></details>
+</section>
+<section id="proof" class="ruled">
+<div class="kicker"><i></i><span data-zh="从公式读懂构造" data-en="THE CONSTRUCTION"></span></div>
+<h2 data-zh="有一对这样的物体，凭什么能确定？" data-en="How do we know that a pair exists?"></h2>
+<p class="intro" data-zh="小物体外的空气里，有一条闭合曲线上的声压始终为零。沿它做出大物体，原来的波就满足新表面的条件。最难的是证明这条曲线在只有一束来波、有限只圆盘时真的存在。" data-en="A loop of zero acoustic pressure in the air around a small object can become the surface of a larger one. The original wave still fits that surface. The hard part is obtaining that loop with one incident wave and finitely many disks."></p>
+<div id="prooflist"></div>
+</section>
+<section class="footnotes"><h3 data-zh="延伸阅读" data-en="References"></h3>
+<a href="https://oceanexplorer.noaa.gov/explainers/mapping/" rel="noreferrer">NOAA Ocean Exploration · Seafloor Mapping ↗</a>
+<a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-are-the-principles-of-ultrasonic-examination-in-non-destructive-examination-nde" rel="noreferrer">TWI · Ultrasonic Examination ↗</a>
+<a href="https://dlmf.nist.gov/10" rel="noreferrer">NIST DLMF · Bessel Functions ↗</a>
+</section></main>
+<footer><div class="page"><span>听声辨形  /  HEARING SHAPES</span><span data-zh="中英文配音由 Vertex AI 合成" data-en="Narration synthesized with Vertex AI"></span></div></footer>
+<script src="lib/hls.js"></script><script src="lib/katex.min.js"></script><script src="lesson.js"></script><script src="terms.js"></script><script src="site.js"></script>
+</body></html>
