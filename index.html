@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#071621">
 <link rel="icon" href="icon.svg">
 <link href="lib/katex.min.css" rel="stylesheet">
-<link href="style.css" rel="stylesheet">
+<link href="style.css?v=2" rel="stylesheet">
 </head>
 <body>
 <header><div class="page bar">
@@ -19,7 +19,7 @@
 <section id="watch">
 <div class="title"><h1 data-zh="只听一次，能画出物体的形状吗？" data-en="Can you hear the shape?"></h1>
 <div class="switch" id="edition"><button id="long" data-zh="完整讲解  ·  36 分钟" data-en="Full film  ·  36 min"></button><button id="short" data-zh="短片  ·  2 分钟" data-en="Short  ·  2 min"></button></div></div>
-<div id="cinema"><div class="stage">
+<div id="cinema"><div class="stage"><div id="buffer" role="status" hidden></div>
 <video id="film" playsinline preload="metadata" aria-label="听声辨形 / Hearing Shapes"></video>
 <button id="playfilm" aria-label="播放 / Play"><span></span></button>
 <p id="error" hidden></p>
@@ -27,10 +27,27 @@
 <div class="under"><span id="current"></span><button id="derive" data-zh="查看这段推导 ↓" data-en="See the derivation ↓"></button><button id="copy" data-zh="复制此刻链接" data-en="Copy timestamp"></button></div>
 <div id="termrow"><span id="termName"></span><div id="termDescription"></div></div>
 </section>
+<section id="pressure" class="ruled">
+<div class="kicker"><i></i><span data-zh="把一个周期放慢" data-en="ONE CYCLE IN SLOW MOTION"></span></div>
+<h2 data-zh="声压是负的，空气还在推吗？" data-en="Does air still push when sound pressure is negative?"></h2>
+<p class="intro" data-zh="安静时，空气也在推麦克风的薄膜。假设那时的气压为 100,000 帕，帕是压强的单位。声音传来，薄膜受到的推力时强时弱。此刻气压减去安静时的气压，就是声压。" data-en="Even in silence, air pushes on the microphone diaphragm. Suppose the resting air pressure is 100,000 pascals (Pa). A sound makes that push fluctuate. Subtract the resting pressure from the pressure right now to find the sound pressure."></p>
+<div class="pauseWave"><div class="trace">
+<canvas width="1040" height="380" id="trace" aria-label="声压随时间变化，从正一帕到负一帕再返回 / One pressure cycle from +1 to −1 pascal and back"></canvas>
+<div class="drag"><input type="range" id="ms" value="2" min="0" max="4" step=".01" aria-label="时刻（毫秒） / Time in milliseconds"><output for="ms" id="clock"></output></div>
+<div class="presets"><button data-ms="0" data-zh="波峰" data-en="Crest"></button><button data-ms="1" data-zh="过零点" data-en="Zero crossing"></button><button data-ms="2" data-zh="波谷" data-en="Trough"></button></div>
+</div>
+<div class="balance"><div><span data-zh="此刻气压" data-en="Pressure now"></span><b id="instant"></b></div>
+<div><span data-zh="减去平常气压" data-en="Subtract resting pressure"></span><b>− 100,000 Pa</b></div>
+<div><span data-zh="这一刻的声压" data-en="Sound pressure"></span><b id="diff"></b></div>
+<p id="push"></p></div></div>
+<p class="try" data-zh="从波峰拖到下一次波峰，正好过了 4 毫秒。每秒有 1,000 毫秒，所以这个音每秒重复 250 次，频率就是 250 赫兹。它离零线最远有 1 帕，振幅就是 1 帕。即使读数一瞬间经过零，紧接着它还会继续变化。" data-en="Drag from crest to crest. One cycle takes 4 milliseconds. There are 1,000 milliseconds in a second, so the tone repeats 250 times per second. Its frequency is 250 Hz. Its greatest distance from zero, the amplitude, is 1 Pa. At a zero crossing the pressure keeps changing."></p>
+<a href="#lab" class="follow" data-zh="下一步，换个位置听这个音 ↓" data-en="Next, listen from different positions ↓"></a>
+</section>
 <section id="lab" class="ruled">
 <div class="kicker"><i></i><span data-zh="动手实验" data-en="SOUND LAB"></span></div>
 <h2 data-zh="让麦克风绕圆盘走一圈" data-en="Move the microphone around a disk"></h2>
-<p class="intro" data-zh="声音从左边来，音高固定在 250 赫兹。圆盘表面的声压始终为零。把原来的声音扣掉，留下圆盘散射回来的声音。拖动金色麦克风，听听同一个音在不同方向上有什么变化。" data-en="A 250 Hz plane wave arrives from the left. The disk’s surface has zero acoustic pressure. Subtract the incoming wave to isolate the scattered sound. Drag the gold microphone and listen from different directions."></p>
+<p class="intro" data-zh="让 250 赫兹的声音从左边传来。中间放一块声软圆盘，也就是表面声压始终为零的理想物体。从麦克风的记录里减去拿走圆盘时的录音，得到金线表示的散射波。点击「听声音」，再从右边切到上方，看看金线变矮时，声音有什么变化。" data-en="A 250 Hz wave arrives from the left. The disk is sound-soft, meaning the sound pressure on its surface stays at zero. Subtract the recording taken without the disk. The gold curve shows the scattered sound that remains. Press Listen, then switch from Right to Top. What changes when the gold wave gets shorter?"></p>
+<p class="axisHelp"><span data-zh="图上横着读时间，竖着读声压。把来波的振幅记作 1。白线用来对时。影片先用振幅 1 的白线作比较，叠加试听时把它调到 0.35，让两条波的抵消更容易听见。这里用 0.35。" data-en="Time runs across the graph and sound pressure runs up it. The incoming amplitude is our unit. The film starts with a unit white reference and then reduces it to 0.35 to make cancellation audible. This experiment uses 0.35 throughout."></span> <a class="follow" href="#pressure" data-zh="先看声压怎么读 ↑" data-en="Read a pressure graph ↑"></a></p>
 <div class="labpane">
 <div id="labLeft"><canvas id="ring" width="880" height="680" tabindex="0" aria-label="观察角度 / Observation angle" role="slider" aria-valuemin="0" aria-valuemax="360"></canvas>
 <div class="drag"><input type="range" min="0" max="360" step="1" value="0" id="theta" aria-label="角度 / Angle"><output id="degrees">0°</output></div>
@@ -43,7 +60,9 @@
 <div class="audiobar"><button id="listen"></button><button id="sweep"></button><label><input type="checkbox" id="mix"><span data-zh="加入参考音" data-en="Add reference"></span></label><input aria-label="音量 / Volume" type="range" min="0" max="0.23" value="0.095" step="0.005" id="vol"></div>
 </div>
 </div><div id="walkthrough"><b id="stationRead"></b><span id="stationText"></span></div>
-<p class="try" data-zh="试试先听右边，再听左边。勾选「加入参考音」后重复一次。左边的波峰几乎正对参考音的波谷，两者相加，声音明显变弱。" data-en="Listen on the right and then the left. Repeat with the reference tone enabled. On the left the crests nearly meet the reference troughs, so their sum sounds much quieter."></p>
+<p class="try" data-zh="听完上方，再听左边。两处振幅接近，单独听很难分清。现在勾选「加入参考音」，再切换两处。左边金线的峰几乎撞上白线的谷，声音忽然轻了。两条波错开了一个周期的多少，就用相位差来表示。一整圈是 360°，半圈是 180°。" data-en="Compare Top and Left. Their amplitudes are similar, so they sound much alike on their own. Add the reference and switch again. At Left, gold crests nearly meet white troughs and the sum becomes quiet. Phase difference measures this shift as a fraction of a cycle. A full cycle is 360°, half a cycle is 180°."></p>
+<p class="labend" data-zh="这里先听一块圆盘。接下来把圆盘换成两组形状不同的物体，如果每个方向的振幅和相位竟然一一相同，怎样用声音分辨它们？" data-en="You just heard a single disk. Now imagine two different arrangements of obstacles. What could distinguish them if both amplitude and phase matched in every direction?"></p>
+<button class="back" id="bridge" data-zh="▶  06:00  看两种摆放" data-en="▶  06:00  Compare the arrangements"></button>
 <details id="labmath"><summary data-zh="这些声音和读数是怎么算出来的？" data-en="How were these sounds and numbers calculated?"></summary><div id="labformula" class="copy"></div></details>
 </section>
 <section id="proof" class="ruled">
@@ -58,5 +77,5 @@
 <a href="https://dlmf.nist.gov/10" rel="noreferrer">NIST DLMF · Bessel Functions ↗</a>
 </section></main>
 <footer><div class="page"><span>听声辨形  /  HEARING SHAPES</span><span data-zh="中英文配音由 Vertex AI 合成" data-en="Narration synthesized with Vertex AI"></span></div></footer>
-<script src="lib/hls.js"></script><script src="lib/katex.min.js"></script><script src="lesson.js"></script><script src="terms.js"></script><script src="site.js"></script>
+<script src="lib/hls.js"></script><script src="lib/katex.min.js"></script><script src="lesson.js"></script><script src="terms.js"></script><script src="site.js?v=2"></script>
 </body></html>

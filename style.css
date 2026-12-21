@@ -7,3 +7,20 @@
 #walkthrough{margin:18px 0;color:var(--dim);font-size:16px;display:flex;gap:12px;flex-wrap:wrap}#stationRead{color:var(--gold)}#film:not([controls]){cursor:pointer}
 .copy .katex{max-width:100%}.copy span[data-tex]{display:inline-block;vertical-align:middle;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:1px 0}
 @media(max-width:680px){.audiobar{display:grid;grid-template-columns:1fr 1fr;gap:9px;font-size:14px}.audiobar button{font-size:14px;padding:8px 10px}.audiobar #sweep{padding:7px 9px}.audiobar label{justify-content:center}.audiobar input[type=range]{width:85%;justify-self:center}#walkthrough{gap:4px;font-size:15px}#playfilm{width:10%;bottom:10%}.copy .katex{font-size:1.02em}}
+.pauseWave{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);gap:5%;align-items:center;background:linear-gradient(123deg,#0f2839,#091c2b);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,3vw,42px)}
+.trace,.balance{min-width:0}
+#trace{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+#clock{min-width:87px}
+.balance div{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--dim);padding:8px 0}
+.balance div:nth-child(3){border-top:1px solid #527586;padding-top:17px;margin-top:8px}
+.balance b{font:clamp(19px,1.85vw,30px)/1.2 Consolas,monospace;white-space:nowrap;color:var(--ink)}
+#diff{color:var(--gold);font-weight:700}
+#push{color:var(--dim);font-size:16px;min-height:3.4em;padding-top:12px}
+.follow{font-size:16px;color:var(--teal)}
+.follow:hover{text-decoration:underline}
+.axisHelp,.labend{font-size:16px;color:#bdd2e0;margin:-10px 0 22px}
+.labend{margin:17px 0}
+#bridge{margin-bottom:23px}
+#buffer{position:absolute;z-index:2;pointer-events:none;bottom:17%;left:6%;color:white;background:#071621df;padding:8px 15px;line-height:1.4;border-radius:6px;font-size:14px}
+@media(max-width:1000px){.pauseWave{grid-template-columns:100%;gap:19px}.balance{max-width:600px;width:100%;margin:auto}.balance b{font-size:24px}.trace{max-width:660px;width:100%;margin:auto}}
+@media(max-width:680px){.pauseWave{padding:15px 13px}.balance div{font-size:14px}.balance b{font-size:18px}.balance div:nth-child(3){padding-top:10px;margin-top:2px}.axisHelp,#push,.follow,.labend{font-size:15px}.trace .presets button{font-size:13px}.balance div{padding:5px 0}#clock{font-size:16px;min-width:71px}.balance div span{line-height:1.32}}
